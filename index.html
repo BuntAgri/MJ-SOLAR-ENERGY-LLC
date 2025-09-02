@@ -1,79 +1,281 @@
-
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>V.E. BATIMENT</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MJ SOLAR ENERGY LLC — Clean Power Solutions</title>
+  <meta name="description" content="MJ SOLAR ENERGY LLC — solar panels, storage & maintenance. Contact admin@bste.shop, +1 231 298 7263." />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: #f9fafb; color: #111827; line-height: 1.6; }
-    header, footer { background: #1f2937; color: white; text-align: center; padding: 30px; }
-    nav a { color: #fbbf24; margin: 0 12px; text-decoration: none; font-weight: 600; }
-    section { padding: 60px 20px; max-width: 1200px; margin: auto; text-align: center; }
-    h2 { color: #1f2937; margin-bottom: 20px; font-size: 2.4em; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .gallery img { width: 100%; border-radius: 8px; }
-    .contact-form input, .contact-form textarea {
-      width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px;
+    :root{
+      --night:#0b132b;       /* deep blue */
+      --ocean:#1c2541;
+      --sky:#3a506b;
+      --sun:#f6c453;         /* solar gold */
+      --sun2:#ffd98e;
+      --text:#f7fafc;
+      --muted:#c9d6e8;
+      --ring:rgba(246,196,83,.28);
+      --max:1200px;
     }
-    iframe { width: 100%; height: 300px; border: 0; border-radius: 8px; margin-top: 20px; }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--night); color:var(--text); line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:24px}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      background:rgba(8,14,35,.7); backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between}
+    .brand{
+      font-weight:900; letter-spacing:.4px;
+      background:linear-gradient(120deg,var(--sun),var(--sun2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .menu{display:flex; gap:18px}
+    .menu a{opacity:.9} .menu a:hover{opacity:1}
+
+    /* HERO with sun animation */
+    .hero{
+      position:relative; min-height:88vh; display:flex; align-items:center; justify-content:center; text-align:center;
+      background:linear-gradient(120deg,var(--ocean),var(--sky));
+      overflow:hidden;
+    }
+    .sun{
+      position:absolute; width:1200px; height:1200px; border-radius:50%;
+      background:radial-gradient(closest-side, rgba(246,196,83,.28), transparent 65%);
+      filter:blur(26px); left:-10%; top:-25%;
+      animation:orbit 22s linear infinite;
+    }
+    .rays{
+      position:absolute; inset:-45%;
+      background:
+        radial-gradient(circle, rgba(255,255,255,.15) 9%, transparent 20%) 0 0/220px 220px,
+        radial-gradient(circle, rgba(255,255,255,.10) 9%, transparent 20%) 110px 110px/220px 220px;
+      animation:spin 26s linear infinite; filter:blur(1px);
+    }
+    @keyframes orbit{from{transform:rotate(0)} to{transform:rotate(360deg)}}
+    @keyframes spin{from{transform:rotate(0)} to{transform:rotate(360deg)}}
+    .hero-content{position:relative; z-index:2; padding:0 18px; max-width:900px}
+    .title{
+      font-size:clamp(32px,6vw,64px); font-weight:900; margin:0 0 10px;
+      text-shadow:0 2px 14px rgba(0,0,0,.55);
+      animation:glow 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes glow{
+      from{ text-shadow:0 2px 10px rgba(0,0,0,.45), 0 0 6px rgba(255,217,142,.25)}
+      to{   text-shadow:0 2px 18px rgba(0,0,0,.65), 0 0 22px rgba(246,196,83,.45)}
+    }
+    .subtitle{opacity:.96; font-size:clamp(14px,2.2vw,18px); margin:0 0 18px}
+    .tags{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px}
+    .tag{
+      font-size:12px; font-weight:800; letter-spacing:.2px; color:#231c09;
+      padding:6px 10px; border-radius:999px; background:linear-gradient(120deg,var(--sun),var(--sun2));
+    }
+    .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    .btn{
+      display:inline-block; padding:12px 20px; border-radius:14px; font-weight:800;
+      box-shadow:0 14px 32px var(--ring); transition:transform .2s ease, filter .2s ease;
+    }
+    .btn-primary{background:#fff; color:#0e172a}
+    .btn-primary:hover{transform:translateY(-2px); filter:brightness(1.03)}
+    .btn-ghost{background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25)}
+    .btn-ghost:hover{transform:translateY(-2px)}
+
+    /* SECTION BASICS */
+    section{padding:68px 0}
+    .section-title{
+      font-size:28px; font-weight:900; margin:0 0 8px;
+      background:linear-gradient(120deg,var(--sun),var(--sun2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .muted{color:var(--muted)}
+
+    /* GALLERY */
+    .gallery{display:grid; gap:18px; grid-template-columns:repeat(2,1fr)}
+    .shot{position:relative; overflow:hidden; border-radius:16px; background:#000}
+    .shot img{width:100%; height:100%; object-fit:cover; transform:scale(1.02); transition:transform .45s ease}
+    .shot:hover img{transform:scale(1.07)}
+
+    /* FEATURES */
+    .features{background:linear-gradient(180deg, #0f203e, #0b132b)}
+    .features-list{display:grid; gap:14px; max-width:900px; margin:18px auto 0}
+    .feature{
+      background:#0f203e; border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:14px 16px;
+      display:flex; gap:10px; align-items:flex-start; box-shadow:0 10px 24px rgba(0,0,0,.45);
+      transform:translateY(10px); opacity:0; transition:transform .6s ease, opacity .6s ease; color:#eaf2ff;
+    }
+    .feature.show{transform:none; opacity:1}
+    .dot{flex:0 0 10px; height:10px; border-radius:50%; background:var(--sun); margin-top:7px}
+
+    /* COMING SOON */
+    .coming{background:#0d1b35; text-align:center; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08)}
+    .badge{display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:800; background:rgba(246,196,83,.16); color:#ffe7b2; border:1px solid rgba(246,196,83,.35)}
+    .marquee{margin-top:14px; white-space:nowrap; overflow:hidden; mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)}
+    .marquee span{display:inline-block; padding:8px 14px; margin-right:16px; border-radius:999px; border:1px dashed rgba(246,196,83,.35); color:#ffe7b2; background:rgba(246,196,83,.08); animation:slide 18s linear infinite}
+    @keyframes slide{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+    /* CONTACT */
+    .contact-grid{display:grid; gap:18px; grid-template-columns:1.1fr .9fr}
+    .card{background:#0f203e; border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:18px}
+    .list{list-style:none; padding:0; margin:0}
+    .list li{padding:8px 0; border-bottom:1px dashed rgba(255,255,255,.14)}
+    .btn-send{
+      display:inline-block; margin-top:10px; padding:12px 16px; border-radius:12px; font-weight:800;
+      background:linear-gradient(120deg,var(--sun),var(--sun2)); color:#1a1405; border:0;
+      box-shadow:0 12px 28px var(--ring); cursor:pointer; transition:transform .18s ease, filter .18s ease;
+    }
+    .btn-send:hover{transform:translateY(-2px)}
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18); outline:none;
+      background:#0b172b; color:#fff; font-size:16px; transition:border .15s ease, box-shadow .15s ease
+    }
+    input:focus, textarea:focus{border-color:rgba(246,196,83,.55); box-shadow:0 0 0 4px rgba(246,196,83,.18)}
+    textarea{min-height:120px; resize:vertical}
+
+    /* FOOTER */
+    footer{padding:28px 0; text-align:center; color:#b9c7df; border-top:1px solid rgba(255,255,255,.08)}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .gallery{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .menu{display:none}
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>V.E. BATIMENT</h1>
-  <nav>
-    <a href="#about">Présentation</a>
-    <a href="#services">Services</a>
-    <a href="#gallery">Galerie</a>
-    <a href="#contact">Contact</a>
-    <a href="#map">Adresse</a>
-  </nav>
-</header>
-
-<section id="about">
-  <h2>Présentation</h2>
-  <p>Basée à Les Mureaux, V.E. BATIMENT est une entreprise spécialisée dans la maçonnerie générale et les gros travaux de construction. Grâce à une équipe qualifiée, nous réalisons des chantiers sur mesure en respectant les normes de qualité et de sécurité.</p>
-</section>
-
-<section id="services">
-  <h2>Nos Services</h2>
-  <p>Gros œuvre de bâtiment, travaux de maçonnerie, fondations, rénovation structurelle, et accompagnement personnalisé pour tous vos projets de construction.</p>
-</section>
-
-<section id="gallery">
-  <h2>Galerie</h2>
-  <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1570126681032-3a7c41f13b0d?auto=format&fit=crop&w=800&q=80" alt="chantier 1">
-    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="chantier 2">
-    <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=800&q=80" alt="chantier 3">
+  <!-- NAV -->
+  <div class="nav" role="navigation" aria-label="Primary">
+    <div class="container nav-wrap">
+      <div class="brand">MJ SOLAR ENERGY LLC</div>
+      <nav class="menu">
+        <a href="#gallery">Gallery</a>
+        <a href="#features">Features</a>
+        <a href="#coming">Coming</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </div>
-</section>
 
-<section id="contact">
-  <h2>Contactez-nous</h2>
-  <p>Email : contact@vebatiment.shop</p>
-  <p>Téléphone : +33 6 05 99 64 90</p>
-  <form class="contact-form">
-    <input type="text" placeholder="Nom">
-    <input type="email" placeholder="Email">
-    <textarea placeholder="Votre message"></textarea>
-    <button type="submit">Envoyer</button>
-  </form>
-</section>
+  <!-- HERO -->
+  <header class="hero" role="banner">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="rays" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="tags">
+        <span class="tag">Solar PV • Storage • O&M</span>
+        <span class="tag">Residential & Commercial</span>
+      </div>
+      <h1 class="title">Power Your Tomorrow with the Sun</h1>
+      <p class="subtitle">Design, installation, batteries and long-term maintenance with clear, honest guidance.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Contact Us</a>
+        <a class="btn btn-ghost" href="mailto:admin@bste.shop">admin@bste.shop</a>
+        <a class="btn btn-ghost" href="tel:+12312987263">+1 231 298 7263</a>
+      </div>
+    </div>
+  </header>
 
-<section id="map">
-  <h2>Adresse</h2>
-  <p>66 Avenue du Maréchal Foch, 78130 Les Mureaux, France</p>
-  <iframe src="https://www.google.com/maps?q=66+Avenue+du+Mar%C3%A9chal+Foch,+Les+Mureaux,+France&output=embed" allowfullscreen loading="lazy"></iframe>
-</section>
+  <!-- GALLERY -->
+  <section id="gallery" class="container">
+    <h2 class="section-title reveal">Gallery</h2>
+    <p class="muted reveal">Snapshots from rooftops, arrays and clean-energy projects.</p>
+    <div class="gallery" style="margin-top:18px">
+      <figure class="shot reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=185c2d1bf69db41af4ab098bef0aded57a0ee038-9029424-images-thumbs&n=13" alt="Solar roof install">
+      </figure>
+      <figure class="shot reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=3e03d6751c7f4343e124ed10ae2235a7ee324d14-12753091-images-thumbs&n=13" alt="Ground array at sunset">
+      </figure>
+      <figure class="shot reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=16ea93d204892fc293d6f84f56c6401e9483cfa1-8565700-images-thumbs&n=13" alt="Battery storage cabinet">
+      </figure>
+      <figure class="shot reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=f48593219192cc355b0b32d6cc43b965-5354114-images-thumbs&n=13" alt="Technician performing inspection">
+      </figure>
+    </div>
+  </section>
 
-<footer>
-  &copy; 2025 V.E. BATIMENT — Tous droits réservés
-</footer>
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title reveal">What We Deliver</h2>
+      <p class="muted reveal">Five pillars for reliable solar energy.</p>
+      <div class="features-list">
+        <div class="feature reveal"><span class="dot" aria-hidden="true"></span> Custom system design for maximum yield and clean aesthetics.</div>
+        <div class="feature reveal"><span class="dot" aria-hidden="true"></span> Premium Tier-1 panels, high-efficiency inverters, and robust racking.</div>
+        <div class="feature reveal"><span class="dot" aria-hidden="true"></span> Battery storage & backup integration with smart energy management.</div>
+        <div class="feature reveal"><span class="dot" aria-hidden="true"></span> Permits, interconnection, rebates & tax-credit guidance handled end-to-end.</div>
+        <div class="feature reveal"><span class="dot" aria-hidden="true"></span> Monitoring, maintenance and rapid support for long-term performance.</div>
+      </div>
+    </div>
+  </section>
 
+  <!-- COMING SOON -->
+  <section id="coming" class="coming">
+    <div class="container" style="text-align:center">
+      <span class="badge">☀️ Coming Soon</span>
+      <h3 class="reveal" style="margin:10px 0 6px">Instant quote tool, savings calculator & online scheduling</h3>
+      <div class="marquee" aria-hidden="true">
+        <span>Rooftop PV</span>
+        <span>Ground Mounts</span>
+        <span>Battery Backup</span>
+        <span>EV Chargers</span>
+        <span>Monitoring</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container">
+    <h2 class="section-title reveal">Contact</h2>
+    <div class="contact-grid" style="margin-top:12px">
+      <div class="card reveal">
+        <ul class="list">
+          <li><strong>Company:</strong> MJ SOLAR ENERGY LLC</li>
+          <li><strong>Email:</strong> <a href="mailto:admin@bste.shop">admin@bste.shop</a></li>
+          <li><strong>Phone:</strong> <a href="tel:+12312987263">+1 231 298 7263</a></li>
+        </ul>
+        <button class="btn-send" onclick="window.location.href='mailto:admin@bste.shop'">Send Email</button>
+      </div>
+      <div class="card reveal">
+        <form onsubmit="event.preventDefault(); window.location.href='mailto:admin@bste.shop?subject=Solar%20Inquiry&body=' + encodeURIComponent(document.getElementById('msg').value);">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea id="msg" placeholder="Tell us about your property & goals"></textarea>
+          <button type="submit" class="btn-send">Contact Us</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> MJ SOLAR ENERGY LLC — All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal, .feature').forEach(el=>io.observe(el));
+  </script>
 </body>
 </html>
